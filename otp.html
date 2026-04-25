@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>OTP Verification</title>
+
+<style>
+body{
+  font-family:Arial;
+  text-align:center;
+  padding-top:100px;
+}
+
+input{
+  padding:10px;
+  font-size:18px;
+  width:200px;
+}
+
+button{
+  padding:10px 20px;
+  margin-top:20px;
+}
+</style>
+
+</head>
+<body>
+
+<h2>Enter OTP</h2>
+
+<input type="number" id="otpInput" placeholder="Enter OTP">
+<br>
+
+<button onclick="verifyOtp()">Verify</button>
+
+<script>
+
+function verifyOtp(){
+
+  let enteredOtp = document.getElementById("otpInput").value;
+  let savedOtp = localStorage.getItem("otp");
+  let email = localStorage.getItem("tempEmail");
+
+  if(enteredOtp == savedOtp){
+
+    // ✅ Save user
+    let userData = {
+      name: email.split("@")[0],
+      email: email
+    };
+
+    localStorage.setItem("user", JSON.stringify(userData));
+
+    alert("✅ Login Successful");
+
+    // Go to profile
+    window.location.href = "profile.html";
+
+  }else{
+    alert("❌ Wrong OTP");
+  }
+
+}
+
+</script>
+
+</body>
+</html>
